@@ -39,3 +39,25 @@ variable "environment" {
   type        = string
   default     = "development"
 }
+
+variable "instance_type" {
+  description = "EC2 instance type"
+  type        = string
+  default     = "t3.micro"
+}
+
+variable "ssh_allowed_cidr" {
+  description = "IP range allowed to access EC2 through SSH"
+  type        = string
+
+  # Documentation-only IP for validation.
+  # Replace with your real public IP /32 before deployment.
+  default = "203.0.113.10/32"
+}
+
+variable "key_name" {
+  description = "Name of an existing AWS EC2 key pair"
+  type        = string
+  default     = null
+  nullable    = true
+}
