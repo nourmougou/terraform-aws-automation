@@ -1,0 +1,14 @@
+# Terraform
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfvars
+*.tfplan
+crash.log
+
+# IDE
+.vscode/
+
+# Operating system
+.DS_Store
+Thumbs.db
