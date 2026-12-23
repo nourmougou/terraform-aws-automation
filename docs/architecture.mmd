@@ -1,0 +1,21 @@
+
+flowchart TD
+    A[Developer] --> B[GitHub Repository]
+
+    B --> C[GitHub Actions]
+
+    C --> D[Terraform Format and Validate]
+    C --> E[Checkov]
+    C --> F[Gitleaks]
+    C --> G[Docker Build and Trivy]
+
+    D --> H[Terraform Infrastructure]
+    H --> I[AWS VPC]
+    I --> J[Public Subnet]
+    I --> K[Private Subnet]
+    J --> L[EC2 Instance]
+
+    L --> M[Ansible Configuration]
+    M --> N[Docker Installation]
+    N --> O[Nginx Container]
+    O --> P[Web Application]

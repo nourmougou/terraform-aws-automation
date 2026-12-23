@@ -1,6 +1,6 @@
 
 ---
-- name: Configure AWS EC2 instance
+- name: Configure AWS EC2 and deploy web application
   hosts: aws_ec2
   become: true
   gather_facts: true
@@ -11,30 +11,49 @@
         update_cache: true
         cache_valid_time: 3600
 
-    - name: Install Docker
+    - name: Install Docker and Python Docker SDK
       ansible.builtin.apt:
         name:
           - docker.io
+          - python3-docker
         state: present
 
-    - name: Enable and start Docker service
+    - name: Enable and start Docker
       ansible.builtin.service:
         name: docker
         state: started
         enabled: true
 
-    - name: Add Ubuntu user to Docker group
-      ansible.builtin.user:
-        name: ubuntu
-        groups: docker
-        append: true
+    - name: Create application directory
+      ansible.builtin.file:
+        path: /opt/aws-automation
+        state: directory
+        owner: ubuntu
+        group: ubuntu
+        mode: "0755"
 
-    - name: Check Docker version
-      ansible.builtin.command:
-        cmd: docker --version
-      register: docker_version
-      changed_when: false
+    - name: Copy web application to EC2
+      ansible.builtin.copy:
+        src: ../app/index.html
+        dest: /opt/aws-automation/index.html
+        owner: ubuntu
+        group: ubuntu
+        mode: "0644"
 
-    - name: Display Docker version
-      ansible.builtin.debug:
-        msg: "{{ docker_version.stdout }}"
+    - name: Pull Nginx Docker image
+      community.docker.docker_image:
+        name: nginx
+        tag: alpine
+        source: pull
+
+    - name: Deploy web application container
+      community.docker.docker_container:
+        name: aws-automation-container
+        image: nginx:alpine
+        state: started
+        restart_policy: unless-stopped
+        published_ports:
+          - "80:80"
+        volumes:
+          - /opt/aws-automation/index.html:/usr/share/nginx/html/index.html:ro
+
