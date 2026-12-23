@@ -47,3 +47,12 @@ jobs:
       # Step 5: Validate configuration
       - name: Terraform Validate
         run: terraform validate -no-color
+     
+      # Step 6: Scan Terraform for security issues
+      - name: Checkov Security Scan
+        uses: bridgecrewio/checkov-action@v12.1347.0
+        with:
+          directory: ./aws-infrastructure
+          framework: terraform
+          soft_fail: true
+
