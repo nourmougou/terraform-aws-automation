@@ -23,6 +23,10 @@ variable "instance_type" {
   description = "EC2 instance type"
   type        = string
   default     = "t3.micro"
+  validation {
+    condition     = length(var.instance_type) > 0
+    error_message = "The EC2 instance type cannot be empty."
+  }
 }
 
 variable "ssh_allowed_cidr" {
