@@ -1,0 +1,138 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AWS Infrastructure Automation</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #101c32;
+            color: #ffffff;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 30px;
+        }
+
+        .container {
+            max-width: 850px;
+            width: 100%;
+            text-align: center;
+        }
+
+        .status {
+            display: inline-block;
+            color: #86efac;
+            border: 1px solid #166534;
+            background: #14532d33;
+            padding: 8px 18px;
+            border-radius: 30px;
+            margin-bottom: 25px;
+        }
+
+        h1 {
+            font-size: 38px;
+            margin-bottom: 20px;
+        }
+
+        .description {
+            color: #cbd5e1;
+            line-height: 1.7;
+            margin-bottom: 40px;
+        }
+
+        .services {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+        }
+
+        .service {
+            background: #1e293b;
+            border: 1px solid #334155;
+            border-radius: 12px;
+            padding: 25px;
+        }
+
+        .service h2 {
+            color: #60a5fa;
+            margin-bottom: 10px;
+        }
+
+        .service p {
+            color: #cbd5e1;
+            font-size: 14px;
+        }
+
+        footer {
+            margin-top: 40px;
+            color: #94a3b8;
+            font-size: 13px;
+        }
+
+        @media (max-width: 600px) {
+            h1 {
+                font-size: 28px;
+            }
+
+            .services {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <main class="container">
+
+        <div class="status">● Application Online</div>
+
+        <h1>AWS Infrastructure Automation</h1>
+
+        <p class="description">
+            An automated cloud infrastructure project using
+            Infrastructure as Code, configuration management,
+            and containerization.
+        </p>
+
+        <section class="services">
+
+            <div class="service">
+                <h2>Terraform</h2>
+                <p>Automated AWS infrastructure provisioning.</p>
+            </div>
+
+            <div class="service">
+                <h2>Ansible</h2>
+                <p>Automated server configuration management.</p>
+            </div>
+
+            <div class="service">
+                <h2>Docker</h2>
+                <p>Application containerization and deployment.</p>
+            </div>
+
+            <div class="service">
+                <h2>AWS</h2>
+                <p>Scalable cloud infrastructure architecture.</p>
+            </div>
+
+        </section>
+
+        <footer>
+            Built as part of an AWS Infrastructure Automation project.
+        </footer>
+
+    </main>
+</body>
+</html>
