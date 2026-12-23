@@ -173,3 +173,25 @@ Terraform framework.
 Security findings are reviewed and remediated before the
 security scan is configured as a mandatory CI check.
 
+
+## DevSecOps Security Scanning
+
+The GitHub Actions pipeline integrates automated security tools.
+
+### Gitleaks
+Scans repository files and Git history for exposed credentials,
+API keys, passwords, and other sensitive information.
+
+### Trivy
+Scans the Docker application image for known vulnerabilities
+in operating-system packages and application dependencies.
+
+### Security pipeline
+- Terraform validation
+- Checkov Infrastructure-as-Code scanning
+- Gitleaks secret detection
+- Docker image build
+- Trivy container vulnerability scanning
+
+The initial security scans report findings for review.
+Security enforcement is tightened after remediation.
