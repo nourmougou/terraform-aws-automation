@@ -52,6 +52,11 @@ jobs:
           framework: terraform
           soft_fail: true
 
+      - name: Fix workspace permissions
+        run: |
+          sudo chown -R "$(id -u):$(id -g)" "$GITHUB_WORKSPACE"
+          chmod -R u+rwX "$GITHUB_WORKSPACE"
+
       - name: Gitleaks Secret Scan
         uses: gitleaks/gitleaks-action@v3
         env:
